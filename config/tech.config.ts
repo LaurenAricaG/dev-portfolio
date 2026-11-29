@@ -13,6 +13,7 @@ import {
   SiExpo,
   SiJavascript,
   SiTypeorm,
+  SiPrisma,
   SiVite,
   SiDotnet,
   SiGit,
@@ -25,6 +26,7 @@ import {
   SiStorybook,
   SiDjango,
   SiBootstrap,
+  SiCss3,
 } from "react-icons/si";
 import { PythonIcon } from "@/components/icons/PythonIcon";
 import { MySQLIcon } from "@/components/icons/MySQLIcon";
@@ -123,6 +125,13 @@ export const techConfig: Record<
 
   TypeORM: { color: "#FF6619", icon: SiTypeorm, bg: "rgba(255, 102, 25, 0.1)" },
 
+  Prisma: {
+    color: "#5A67D8",
+    lightColor: "#2D3748",
+    icon: SiPrisma,
+    bg: "rgba(90, 103, 216, 0.15)",
+  },
+
   Docker: { color: "#2496ED", icon: SiDocker, bg: "rgba(36, 150, 237, 0.15)" },
 
   Git: { color: "#F05032", icon: SiGit, bg: "rgba(240, 80, 50, 0.15)" },
@@ -170,5 +179,12 @@ export const techConfig: Record<
     color: "#7952B3",
     icon: SiBootstrap,
     bg: "rgba(121, 82, 179, 0.15)",
+  },
+
+  CSS3: {
+    color: "#38BDF8",
+    lightColor: "#1572B6",
+    icon: SiCss3,
+    bg: "rgba(21, 114, 182, 0.15)",
   },
 };

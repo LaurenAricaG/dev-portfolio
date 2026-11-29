@@ -6,10 +6,3 @@ export interface MenuItem {
   label: string;
   path: string;
 }
-
-export interface SocialItem {
-  id: string;
-  icon: IconType;
-  label: string;
-  link: string;
-}

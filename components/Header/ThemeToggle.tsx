@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import useTheme from "@/store/useTheme";
-import { cn } from "@/utils/cn.utils";
 import { FiMoon, FiSun } from "react-icons/fi";
 
 const ThemeToggle = () => {
@@ -15,34 +14,46 @@ const ThemeToggle = () => {
   useEffect(() => {
     setMounted(true);
 
-    const storedTheme = localStorage.getItem("lauren-theme-storage");
-
-    if (!storedTheme) {
+    const raw = localStorage.getItem("lauren-theme-storage");
+    if (!raw) {
       const systemTheme = window.matchMedia("(prefers-color-scheme: dark)")
         .matches
         ? "dark"
         : "light";
       setTheme(systemTheme);
-    } else {
-      document.documentElement.classList.toggle("dark", theme === "dark");
+      return;
     }
-  }, [setTheme, theme]);
 
-  if (!mounted) return <div className="w-12 h-12" />;
+    try {
+      const parsed = JSON.parse(raw)?.state?.theme;
+      if (parsed === "light" || parsed === "dark") {
+        document.documentElement.classList.toggle("dark", parsed === "dark");
+      }
+    } catch {
+      // Ignore malformed storage
+    }
+  }, [setTheme]);
+
+  if (!mounted) {
+    return (
+      <div className="capsula-nav-flotante w-11 h-11 rounded-full shrink-0" />
+    );
+  }
 
   return (
     <button
-      className={cn(
-        "p-3 rounded-full flex items-center justify-center transition-colors duration-200 group relative",
-        "text-gray-600 dark:text-gray-100 hover:bg-black/5 dark:hover:bg-white/10 cursor-pointer",
-      )}
+      type="button"
+      className="capsula-nav-flotante boton-interactivo w-11 h-11 rounded-full flex items-center justify-center cursor-pointer hover:border-status/50"
       onClick={toggleTheme}
-      aria-label="Cambiar tema"
+      aria-label={
+        theme === "dark" ? "Cambiar a modo claro" : "Cambiar a modo oscuro"
+      }
+      title={theme === "dark" ? "Modo claro" : "Modo oscuro"}
     >
       {theme === "light" ? (
-        <FiMoon className="text-slate-800" />
+        <FiMoon className="w-4 h-4 text-status" />
       ) : (
-        <FiSun className="text-slate-200 " />
+        <FiSun className="w-4 h-4 text-status" />
       )}
     </button>
   );

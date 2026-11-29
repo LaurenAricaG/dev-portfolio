@@ -1,7 +1,5 @@
 "use client";
 
-import { useRef } from "react";
-import { motion } from "framer-motion";
 import type { Experience } from "@/types/experience.types";
 import experiencesData from "@/data/experience-data.json";
 import CardExperience from "./CardExperience";
@@ -11,26 +9,22 @@ import Title from "../Tittle";
 const experiences = experiencesData.experience as Experience[];
 
 const ExperienceSection = () => {
-  const sectionRef = useRef<HTMLElement>(null);
-
   return (
     <section
-      ref={sectionRef}
       id="about"
-      className="relative bg-foreground dark:bg-background overflow-hidden pt-15"
+      className="relative bg-foreground dark:bg-background py-16 lg:py-24 border-b border-background/10 dark:border-foreground/10"
     >
-      <Container className="py-10">
-        <Title label="carrera" title="Experiencia" subtitle="Profesional" />
-        <motion.div className="pointer-events-none absolute inset-0" />
+      <Container>
+        <Title
+          label="02 / Carrera"
+          title="Experiencia"
+          subtitle="Profesional"
+          description="Trayectoria construyendo interfaces modernas, APIs y soluciones empresariales."
+        />
 
-        <div>
+        <div className="space-y-4">
           {experiences.map((exp, i) => (
-            <CardExperience
-              key={exp.id}
-              exp={exp}
-              index={i}
-              isLast={i === experiences.length - 1}
-            />
+            <CardExperience key={exp.id} exp={exp} index={i} />
           ))}
         </div>
       </Container>

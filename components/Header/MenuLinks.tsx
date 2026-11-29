@@ -10,15 +10,17 @@ interface MenuLinksProps {
   onClick?: () => void;
   className?: string;
   itemClassName?: string;
+  variant?: "pill" | "mobile";
 }
 
 const MenuLinks = ({
   onClick,
   className = "",
   itemClassName = "",
+  variant = "pill",
 }: MenuLinksProps) => {
   const pathname = usePathname();
-  const [activeSection, setActiveSection] = useState<string>("");
+  const [activeSection, setActiveSection] = useState<string>("hero");
 
   useEffect(() => {
     if (pathname !== "/") {
@@ -32,7 +34,7 @@ const MenuLinks = ({
     const sections = ["hero", "projects", "about", "contact"];
 
     const handleScroll = () => {
-      const scrollY = window.scrollY + window.innerHeight * 0.25; // 25% desde el top
+      const scrollY = window.scrollY + window.innerHeight * 0.25;
 
       let current = "hero";
       for (const id of sections) {
@@ -45,7 +47,7 @@ const MenuLinks = ({
       setActiveSection(current);
     };
 
-    handleScroll(); // ejecutar al montar
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, [pathname]);
@@ -61,7 +63,7 @@ const MenuLinks = ({
     };
 
     document.title = `Lauren Arica | ${titles[activeSection] ?? "Inicio"}`;
-  }, [activeSection]);
+  }, [activeSection, pathname]);
 
   return (
     <ul className={className}>
@@ -71,7 +73,7 @@ const MenuLinks = ({
         const isActive =
           item.path === "/projects"
             ? pathname.startsWith("/projects") || activeSection === "projects"
-            : activeSection === item.id;
+            : pathname === "/" && activeSection === item.id;
 
         return (
           <li key={item.id}>
@@ -79,7 +81,7 @@ const MenuLinks = ({
               href={item.path}
               onClick={() => {
                 onClick?.();
-                if (item.id !== "projects") {
+                if (item.id !== "projects" && pathname === "/") {
                   setTimeout(() => {
                     document
                       .getElementById(item.id)
@@ -88,15 +90,25 @@ const MenuLinks = ({
                 }
               }}
               className={cn(
-                "flex items-center gap-2 transition-colors",
+                "boton-interactivo flex items-center gap-2 transition-all",
+                variant === "pill"
+                  ? cn(
+                      "px-4 py-1.5 rounded-full text-sm font-medium",
+                      isActive
+                        ? "boton-pildora-magico font-semibold"
+                        : "text-background/75 dark:text-foreground/80 hover:text-background dark:hover:text-foreground",
+                    )
+                  : cn(
+                      "py-2.5 px-3 rounded-xl text-base font-medium border-b border-background/10 dark:border-foreground/10",
+                      isActive
+                        ? "text-status font-semibold"
+                        : "text-background/80 dark:text-foreground/85 hover:text-status",
+                    ),
                 itemClassName,
-                isActive
-                  ? "text-status font-semibold"
-                  : "text-muted hover:text-status",
               )}
               aria-current={isActive ? "page" : undefined}
             >
-              <Icon className="text-base" />
+              <Icon className="text-sm shrink-0" />
               <span>{item.label}</span>
             </Link>
           </li>
