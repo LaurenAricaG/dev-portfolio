@@ -5,40 +5,324 @@
 :root {
   --background: #171717;
   --foreground: #eeeeee;
-
-  /* Header Colors */
-  --header-bg: #343639;
-
-  /* Input */
   --input-bg: #1f1e1e;
-
-  /* Hero Section Colors */
   --hero-text-muted: #6f6f6f;
-  --button-bg: #2a2a2a;
-  --button-bg-hover: #3a3a3a;
   --status-available: #22c55e;
-  --text-secondary: #d1d5db;
   --text-description: #9ca3af;
+
+  /* Motion Curves */
+  --curva-salida: cubic-bezier(0.23, 1, 0.32, 1);
+
+  /* Light Mode Surface Tokens (mapped to Lauren's #eeeeee / #171717 / #22c55e palette) */
+  --surface-card: #ffffff;
+  --surface-card-elevated: #f5f5f4;
+  --surface-header: rgba(255, 255, 255, 0.85);
+  --surface-fragment: #ffffff;
+  --surface-border: rgba(23, 23, 23, 0.11);
+  --surface-border-subtle: rgba(23, 23, 23, 0.06);
+  --surface-highlight: rgba(255, 255, 255, 0.9);
+  --surface-shadow: 0 18px 36px -12px rgba(23, 23, 23, 0.12);
+}
+
+.dark {
+  /* Dark Mode Surface Tokens (mapped to Lauren's #171717 / #eeeeee / #22c55e palette) */
+  --surface-card: #1d1d1d;
+  --surface-card-elevated: #242424;
+  --surface-header: rgba(29, 29, 29, 0.82);
+  --surface-fragment: #1a1a1a;
+  --surface-border: rgba(238, 238, 238, 0.1);
+  --surface-border-subtle: rgba(238, 238, 238, 0.06);
+  --surface-highlight: rgba(255, 255, 255, 0.06);
+  --surface-shadow: 0 20px 44px -12px rgba(0, 0, 0, 0.65);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-header: var(--header-bg);
   --color-input-bg: var(--input-bg);
   --color-hero-muted: var(--hero-text-muted);
-  --color-button: var(--button-bg);
-  --color-button-hover: var(--button-bg-hover);
   --color-status: var(--status-available);
-  --color-secondary: var(--text-secondary);
   --color-description: var(--text-description);
   --font-sans: var(--font-dm-sans);
-}
-
-body {
-  font-family: var(--font-sans);
+  --font-mono: var(--font-jetbrains-mono);
 }
 
 html {
   scrollbar-gutter: stable;
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  transition:
+    background-color 0.22s var(--curva-salida),
+    color 0.22s var(--curva-salida);
+}
+
+/* Floating Glassmorphic Navigation Capsule */
+.capsula-nav-flotante {
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  background-color: var(--surface-header);
+  border: 1px solid var(--surface-border);
+  box-shadow:
+    inset 0 1px 0 var(--surface-highlight),
+    0 14px 32px -10px rgba(23, 23, 23, 0.14);
+}
+
+.dark .capsula-nav-flotante {
+  box-shadow:
+    inset 0 1px 0 var(--surface-highlight),
+    0 18px 40px -12px rgba(0, 0, 0, 0.65);
+}
+
+/* Glowing Emerald Magic Pill Button (preserving Lauren's #22c55e) */
+.boton-pildora-magico {
+  color: #ffffff;
+  background: linear-gradient(135deg, #22c55e, #16a34a 60%, #15803d);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.35),
+    0 10px 24px -6px rgba(34, 197, 94, 0.45);
+}
+
+.dark .boton-pildora-magico {
+  color: #0b140e;
+  background: linear-gradient(135deg, #4ade80, #22c55e, #16a34a);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.55),
+    0 0 28px -4px rgba(34, 197, 94, 0.55),
+    0 10px 24px -8px rgba(0, 0, 0, 0.75);
+}
+
+/* Tactile Interactive Element */
+.boton-interactivo {
+  transition:
+    transform 0.14s var(--curva-salida),
+    background-color 0.18s var(--curva-salida),
+    border-color 0.18s var(--curva-salida),
+    box-shadow 0.18s var(--curva-salida),
+    filter 0.18s var(--curva-salida);
+}
+
+.boton-interactivo:active {
+  transform: scale(0.97);
+}
+
+/* Elevated Editorial Card */
+.tarjeta-taste {
+  background-color: var(--surface-card);
+  border: 1px solid var(--surface-border);
+  box-shadow: inset 0 1px 0 0 var(--surface-highlight);
+  border-radius: 1.25rem;
+  transition:
+    transform 0.22s var(--curva-salida),
+    border-color 0.22s var(--curva-salida),
+    box-shadow 0.22s var(--curva-salida);
+}
+
+/* Inner UI Fragment Panel */
+.fragmento-ui {
+  background-color: var(--surface-fragment);
+  border: 1px solid var(--surface-border);
+  border-radius: 0.85rem;
+  box-shadow: 0 16px 32px -10px rgba(23, 23, 23, 0.16);
+}
+
+.dark .fragmento-ui {
+  box-shadow: 0 18px 38px -10px rgba(0, 0, 0, 0.55);
+}
+
+/* Radar Concentric Waves Hero Background (Emerald #22c55e) */
+.escenario-hero-3d {
+  perspective: 1200px;
+  transform-style: preserve-3d;
+  position: relative;
+}
+
+@keyframes levitacionAvatar3D {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-0.6deg);
+  }
+  50% {
+    transform: translateY(-11px) rotate(0.8deg);
+  }
+}
+
+.avatar-3d-levitante {
+  will-change: transform;
+  animation: 5.4s ease-in-out infinite levitacionAvatar3D;
+}
+
+.patron-ondas-radar {
+  background-image:
+    radial-gradient(
+      circle at 18% 32%,
+      rgba(34, 197, 94, 0.08),
+      transparent 18%,
+      rgba(34, 197, 94, 0.04) 18.5%,
+      transparent 34%
+    ),
+    radial-gradient(
+      circle at 82% 26%,
+      rgba(34, 197, 94, 0.08),
+      transparent 16%,
+      rgba(34, 197, 94, 0.04) 16.5%,
+      transparent 32%
+    ),
+    radial-gradient(
+      circle at 50% 45%,
+      rgba(34, 197, 94, 0.13),
+      rgba(34, 197, 94, 0.04) 36%,
+      transparent 68%
+    );
+}
+
+.dark .patron-ondas-radar {
+  background-image:
+    radial-gradient(
+      circle at 18% 32%,
+      rgba(34, 197, 94, 0.09),
+      transparent 18%,
+      rgba(34, 197, 94, 0.04) 18.5%,
+      transparent 34%
+    ),
+    radial-gradient(
+      circle at 82% 26%,
+      rgba(34, 197, 94, 0.09),
+      transparent 16%,
+      rgba(34, 197, 94, 0.04) 16.5%,
+      transparent 32%
+    ),
+    radial-gradient(
+      circle at 50% 45%,
+      rgba(34, 197, 94, 0.18),
+      rgba(34, 197, 94, 0.05) 35%,
+      transparent 68%
+    );
+}
+
+/* Monumental Display Typography */
+.titulo-monumental-hero {
+  letter-spacing: -0.045em;
+  font-weight: 800;
+  line-height: 0.96;
+}
+
+.texto-gradiente-status {
+  color: transparent;
+  background: linear-gradient(180deg, #16a34a 0%, #22c55e 52%, #15803d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 8px 22px rgba(34, 197, 94, 0.22));
+}
+
+.dark .texto-gradiente-status {
+  background: linear-gradient(180deg, #86efac 0%, #22c55e 48%, #16a34a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 10px 30px rgba(34, 197, 94, 0.32));
+}
+
+.imagen-panel-editorial {
+  transition: transform 0.45s var(--curva-salida);
+}
+
+/* Hover States */
+@media (hover: hover) and (pointer: fine) {
+  .tarjeta-taste:hover {
+    border-color: rgba(34, 197, 94, 0.45);
+    box-shadow:
+      inset 0 1px 0 0 var(--surface-highlight),
+      var(--surface-shadow);
+    transform: translateY(-2px);
+  }
+
+  .tarjeta-taste:hover .imagen-panel-editorial {
+    transform: scale(1.035);
+  }
+
+  .boton-pildora-magico:hover {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+  }
+
+  .boton-secundario-taste:hover {
+    border-color: rgba(34, 197, 94, 0.6);
+    background-color: var(--surface-card-elevated);
+  }
+}
+
+/* Entrance & Floating Keyframes */
+@keyframes entradaHero {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes flotarSatelite {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.animar-entrada-1 {
+  animation: entradaHero 0.54s var(--curva-salida) 0s both;
+}
+.animar-entrada-2 {
+  animation: entradaHero 0.56s var(--curva-salida) 70ms both;
+}
+.animar-entrada-3 {
+  animation: entradaHero 0.52s var(--curva-salida) 130ms both;
+}
+.animar-entrada-4 {
+  animation: entradaHero 0.48s var(--curva-salida) 175ms both;
+}
+
+.satelite-flotante-1 {
+  animation: 4.2s ease-in-out infinite flotarSatelite;
+}
+.satelite-flotante-2 {
+  animation: 4.8s ease-in-out 0.7s infinite flotarSatelite;
+}
+.satelite-flotante-3 {
+  animation: 5.1s ease-in-out 1.3s infinite flotarSatelite;
+}
+.satelite-flotante-4 {
+  animation: 4.5s ease-in-out 1.9s infinite flotarSatelite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animar-entrada-1,
+  .animar-entrada-2,
+  .animar-entrada-3,
+  .animar-entrada-4,
+  .avatar-3d-levitante,
+  .satelite-flotante-1,
+  .satelite-flotante-2,
+  .satelite-flotante-3,
+  .satelite-flotante-4 {
+    opacity: 1 !important;
+    animation: none !important;
+    transform: none !important;
+  }
+  .tarjeta-taste,
+  .imagen-panel-editorial,
+  .boton-interactivo {
+    transition-duration: 0.01ms !important;
+  }
 }

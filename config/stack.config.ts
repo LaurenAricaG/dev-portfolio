@@ -8,6 +8,7 @@ import {
   SiMysql,
   SiJavascript,
   SiTypeorm,
+  SiPrisma,
   SiGit,
   SiPhp,
   SiLaravel,
@@ -107,6 +108,13 @@ export const technologies: Tech[] = [
     category: "ORM",
     color: "#FE0803",
     icon: SiTypeorm,
+  },
+  {
+    name: "Prisma",
+    category: "ORM",
+    color: "#5A67D8",
+    lightColor: "#2D3748",
+    icon: SiPrisma,
   },
 
   // TOOLS
